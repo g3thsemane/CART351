@@ -90,13 +90,13 @@ function terrainHeight(x, z) {
 
 //Choosing colours based on point elevation
 function elevationColour(height) {
-    if (height < 1) {
+    if (height < 2) {
         //Blue for lowest points
         return new THREE.Color("#879ba8"); 
-    } else if (height < 2.5) {
+    } else if (height < 3.5) {
         //Green for low slopes
         return new THREE.Color("#8fa681"); 
-    } else if (height < 3.75) {
+    } else if (height < 5.5) {
         //Yellow for higher slopes
         return new THREE.Color("#d2b568"); 
     } else {
