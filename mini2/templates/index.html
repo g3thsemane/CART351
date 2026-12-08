@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Topographical Life</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- JavaScript -->
+     <script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+}
+</script>
+    <script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+
+<body>
+    <main>
+        <h1>Topographical Life</h1>
+
+        <form id="response-form"
+              action="{{ url_for('submit_response') }}"
+              method="post"
+              data-words-url="{{ url_for('get_word') }}">
+
+            <label for="response">What gives your life meaning?</label>
+
+            <input type="text" id="response" name="response"
+                   placeholder="Enter one word" required>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="response-message" role="status" aria-live="polite"></p>
+
+        <div class="landscape-controls">
+            <label for="landscape-period">Landscape</label>
+            <select id="landscape-period">
+                <option value="all">All time</option>
+                <option value="today">Today</option>
+                <option value="last-7-days">Last 7 days</option>
+                <option value="original">Original landscape</option>
+            </select>
+            <p id="landscape-status" role="status"></p>
+        </div>
+
+        <div id="landscape"></div>
+    </main>
+
+   
+ 
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fcfce7;
+    color: #222;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1 {
+    margin-left: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 1rem;
+    margin-left: 1rem;
+}
+
+input,
+button,
+select {
+    font: inherit;
+    padding: 0.5rem;
+    background-color: #fcfce7;
+}
+
+input,
+button {
+    margin-left: 1rem;
+}
+
+#response-message {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    margin: 0;
+    max-width: min(24rem, calc(100vw - 2rem));
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+
+#response-message:not(:empty) {
+    padding: 0.75rem 1rem;
+    background-color: #fcfce7;
+    border: 1px solid #879ba8;
+    border-radius: 4px;
+}
+
+.landscape-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.75rem 1rem 0;
+}
+
+.landscape-controls label,
+#landscape-status {
+    margin: 0;
+}
+
+#landscape-status {
+    overflow-wrap: anywhere;
+}
+
+#landscape {
+    position: relative;
+    flex-grow: 1;
+    min-height: 320px;
+}
+
+#landscape canvas {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
